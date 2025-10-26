@@ -1,0 +1,15 @@
+Why is a hash table the right structure for fast lookups?
+A hash table works best here because it lets you find contacts almost instantly. Instead of scanning through every name like a list, 
+it uses a hash function to jump straight to the right spot in memory. That gives constant-time lookups on average, 
+which makes it perfect for a contact manager where you’re constantly adding and searching by name. It also avoids duplicates since each name acts as a unique key. 
+The trade-off is that it doesn’t keep order and uses a bit more memory, but that’s worth it for the speed.
+
+How did you handle collisions?
+I used separate chaining, where each index holds a small linked list. If two names hash to the same index, they just get linked together at that spot. 
+When inserting, the program checks if the name already exists—if it does, the number gets updated. Otherwise, it adds a new node to the chain. 
+This keeps things fast and organized even when collisions happen.
+
+When might an engineer choose a hash table over a list or tree?
+Hash tables are the go-to when fast lookups and unique keys matter more than keeping things in order. Lists are slower for searching, 
+and trees are better when you need sorted or range-based data. But for quick, key-based access—like usernames, 
+IDs, or contacts—a hash table is the most efficient choice.
